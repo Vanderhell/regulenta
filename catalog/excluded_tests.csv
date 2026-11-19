@@ -1,0 +1,4 @@
+candidate_id,primitive_name,test,reason
+1085,foldback_clip_i32,test_foldback.c,broken relative include in source package
+1086,deadzone_soft_q,test_deadzone.c,broken relative include in source package
+383,pid_integral_clamp_q,0383_pid-integral-clamp-q_test_redundancy.c,source package has no implementation or public header; the file tests an unrelated clamp API

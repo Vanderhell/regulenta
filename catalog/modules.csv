@@ -1,0 +1,39 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+70,quantize_deadzone_i32,control,feedback_and_limits,products/families/control/feedback_and_limits/0070_quantize_deadzone_i32,1,1,1,true,medium,source domain control
+182,debounce_majority_bool,control,feedback_and_limits,products/families/control/feedback_and_limits/0182_debounce_majority_bool,1,1,1,true,medium,source domain control
+183,debounce_time_bool,control,feedback_and_limits,products/families/control/feedback_and_limits/0183_debounce_time_bool,1,1,1,true,medium,source domain control
+189,glitch_count_u32,utility,general_helpers,products/families/utility/general_helpers/0189_glitch_count_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+197,event_refractory_gate_u32,utility,general_helpers,products/families/utility/general_helpers/0197_event_refractory_gate_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+198,event_rate_limit_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/0198_event_rate_limit_u32,1,1,1,true,medium,source domain control
+205,counter_leaky_u32,utility,general_helpers,products/families/utility/general_helpers/0205_counter_leaky_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+376,control_output_slew_i32,control,feedback_and_limits,products/families/control/feedback_and_limits/0376_control_output_slew_i32,1,1,1,true,medium,source domain control
+381,pid_derivative_on_measurement_q,control,feedback_and_limits,products/families/control/feedback_and_limits/0381_pid_derivative_on_measurement_q,1,1,1,true,medium,source domain control
+383,pid_integral_clamp_q,control,feedback_and_limits,products/families/control/feedback_and_limits/0383_pid_integral_clamp_q,0,0,1,false,medium,source domain control
+388,pid_bumpless_transfer_q,control,feedback_and_limits,products/families/control/feedback_and_limits/0388_pid_bumpless_transfer_q,1,1,1,true,medium,source domain control
+393,pid_gain_interp_q,control,feedback_and_limits,products/families/control/feedback_and_limits/0393_pid_gain_interp_q,0,0,0,false,medium,source domain control
+656,weighted_choice_threshold_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/0656_weighted_choice_threshold_u32,1,1,1,true,medium,source domain control
+668,state_majority3_u32,utility,general_helpers,products/families/utility/general_helpers/0668_state_majority3_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+669,state_majority5_u32,utility,general_helpers,products/families/utility/general_helpers/0669_state_majority5_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+756,retry_backoff_linear_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/0756_retry_backoff_linear_u32,1,1,1,true,medium,source domain control
+757,retry_backoff_exponential_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/0757_retry_backoff_exponential_u32,1,1,1,true,medium,source domain control
+932,hysteresis_symmetric_i32,control,feedback_and_limits,products/families/control/feedback_and_limits/0932_hysteresis_symmetric_i32,1,1,1,true,medium,source domain control
+939,threshold_release_time_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/0939_threshold_release_time_u32,1,1,1,true,medium,source domain control
+1085,foldback_clip_i32,utility,general_helpers,products/families/utility/general_helpers/1085_foldback_clip_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1086,deadzone_soft_q,control,feedback_and_limits,products/families/control/feedback_and_limits/1086_deadzone_soft_q,1,1,1,false,medium,source domain control
+1755,queue_hysteresis_state_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/1755_queue_hysteresis_state_u32,1,1,1,false,medium,source domain control
+2403,input_majority7_bool,utility,general_helpers,products/families/utility/general_helpers/2403_input_majority7_bool,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2421,output_min_on_enforce_bool,utility,general_helpers,products/families/utility/general_helpers/2421_output_min_on_enforce_bool,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2470,watchdog_task_all_alive_u32,utility,general_helpers,products/families/utility/general_helpers/2470_watchdog_task_all_alive_u32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+2811,pid_tune_zn_pi_q,control,feedback_and_limits,products/families/control/feedback_and_limits/2811_pid_tune_zn_pi_q,1,1,1,false,medium,source domain control
+2812,pid_tune_zn_pid_q,control,feedback_and_limits,products/families/control/feedback_and_limits/2812_pid_tune_zn_pid_q,1,1,1,false,medium,source domain control
+2814,pid_tune_ty_pi_q,control,feedback_and_limits,products/families/control/feedback_and_limits/2814_pid_tune_ty_pi_q,1,1,1,false,medium,source domain control
+2815,pid_tune_ty_pid_q,control,feedback_and_limits,products/families/control/feedback_and_limits/2815_pid_tune_ty_pid_q,1,1,1,false,medium,source domain control
+4465,threshold_otsu_hint_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4465_threshold_otsu_hint_u32,1,1,2,false,medium,source domain control
+4466,threshold_triangle_hint_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4466_threshold_triangle_hint_u32,1,1,2,false,medium,source domain control
+4478,threshold_sensitivity_q,control,feedback_and_limits,products/families/control/feedback_and_limits/4478_threshold_sensitivity_q,1,1,2,false,medium,source domain control
+4479,threshold_specificity_hint_q,control,feedback_and_limits,products/families/control/feedback_and_limits/4479_threshold_specificity_hint_q,1,1,2,false,medium,source domain control
+4494,classify_hysteresis_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4494_classify_hysteresis_u32,1,1,3,false,medium,source domain control
+4605,backoff_fibonacci_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4605_backoff_fibonacci_u32,1,1,1,false,medium,source domain control
+4607,backoff_deterministic_jitter_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4607_backoff_deterministic_jitter_u32,1,1,0,false,medium,source domain control
+4609,backoff_total_delay_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4609_backoff_total_delay_u32,1,1,0,false,medium,source domain control
+4612,backoff_retry_count_fit_u32,control,feedback_and_limits,products/families/control/feedback_and_limits/4612_backoff_retry_count_fit_u32,1,1,0,false,medium,source domain control

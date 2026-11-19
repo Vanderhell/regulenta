@@ -1,0 +1,7 @@
+#include "pc_pid_derivative_on_measurement_q.h"
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+#define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
+static uint32_t next(uint32_t *s){*s=*s*1664525u+1013904223u;return *s;}
+int main(void){int32_t out=77;CHECK(pc_pid_derivative_on_measurement_q(12,10,65536,1,&out)&&out==-131072);CHECK(pc_pid_derivative_on_measurement_q(12,10,65536,2,&out)&&out==-65536);CHECK(pc_pid_derivative_on_measurement_q(1,0,1,2,&out)&&out==0);CHECK(pc_pid_derivative_on_measurement_q(3,0,1,2,&out)&&out==-2);CHECK(pc_pid_derivative_on_measurement_q(-3,0,1,2,&out)&&out==2);CHECK(pc_pid_derivative_on_measurement_q(INT32_MIN,INT32_MAX,1,UINT32_MAX,&out)&&out==1);out=77;CHECK(!pc_pid_derivative_on_measurement_q(1,0,1,0,&out)&&out==77);CHECK(!pc_pid_derivative_on_measurement_q(INT32_MAX,INT32_MIN,INT32_MAX,1,&out)&&out==77);CHECK(!pc_pid_derivative_on_measurement_q(0,0,1,1,NULL));{uint32_t s=381u;for(uint32_t i=0;i<1000000u;++i){int32_t x=(int32_t)next(&s),p=(int32_t)next(&s),g=(int32_t)next(&s);uint32_t dt=next(&s)|1u;int64_t n=-((int64_t)x-(int64_t)p)*(int64_t)g;uint64_t m=n<0?(uint64_t)(-n):(uint64_t)n,q=m/dt,r=m%dt;int64_t expected;if(2u*r>dt||(2u*r==dt&&(q&1u)))++q;expected=n<0?-(int64_t)q:(int64_t)q;if(expected<INT32_MIN||expected>INT32_MAX){out=77;CHECK(!pc_pid_derivative_on_measurement_q(x,p,g,dt,&out)&&out==77);}else CHECK(pc_pid_derivative_on_measurement_q(x,p,g,dt,&out)&&out==(int32_t)expected);}}return 0;}
