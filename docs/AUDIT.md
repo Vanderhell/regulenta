@@ -11,8 +11,7 @@
 
 ## Remaining audit work
 
-- Independently review every implementation and the complete API contract; this inventory is not a correctness proof.
-- Add and enable direct deterministic, boundary, failure-contract, and independent-reference tests for missing or weakly tested APIs.
-- Complete build and execution of all preserved module tests; direct-call scans alone do not prove passing behavior.
-- Add an individually identifiable hardware check for each API before claiming per-primitive hardware coverage.
-- Run the full sanitizer/toolchain matrix on the exact final source revision and collect isolated performance/memory measurements before release.
+- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
+- Add direct tests for the 5 implemented APIs with no located root or preserved module-test call.
+- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
+- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.

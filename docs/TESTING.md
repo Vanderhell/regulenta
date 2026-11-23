@@ -13,10 +13,10 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Recorded host results (2026-11-23)
 
-- GCC Debug/Release: PASS / PASS.
-- Clang Debug/Release: PASS / PASS.
-- MSVC Debug/Release: NOT RUN / NOT RUN.
-- GCC ASan/UBSan: NOT RUN / NOT RUN on the current revision.
+- GCC 16.1.0 Debug/Release: PASS (74 / 74 CTest entries).
+- Clang 22.1.8 Debug/Release: PASS (74 / 74 CTest entries).
+- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
+- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
 - Root CTest C source files: 37.
 - Direct-call inventory: 30/37 names occur in root CTest source files; 32 have a direct call in preserved module test sources; 5 have no located direct call.
 

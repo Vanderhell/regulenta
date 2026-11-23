@@ -26,7 +26,7 @@ See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family 
 
 ## Embedded validation
 
-COM36 ESP32-S3 project marker `REGULENTA_ALL31_PASS`: 31 compiled root-test programs passed in the recorded run. This is not per-API hardware coverage. Per-API cycles and isolated library memory are not measured.
+Historical COM36 ESP32-S3 project-suite marker `REGULENTA_ALL31_PASS` covered 31 compiled root test programs on 2026-11-19. This is historical suite evidence, not current hardware verification and not individual hardware evidence for every API. Current status: **HW NOT VERIFIED** (COM36 was not present in the 2026-11-23 inventory). Per-API cycles and isolated library flash/RAM/stack measurements are **NOT MEASURED**.
 
 ## Suggested repository topics
 
