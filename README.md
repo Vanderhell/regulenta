@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Regulenta — Control state, debounce, hysteresis, limits and retry policy"></p>
+<p align="center"><img src="assets/banner.svg" alt="Regulenta"></p>
 
 # Regulenta
 
-**Control state, debounce, hysteresis, limits and retry policy.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
