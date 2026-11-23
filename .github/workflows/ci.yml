@@ -1,0 +1,45 @@
+name: C99 CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: ${{ matrix.compiler }} / ${{ matrix.configuration }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, compiler: gcc, configuration: Debug }
+          - { os: ubuntu-latest, compiler: gcc, configuration: Release }
+          - { os: ubuntu-latest, compiler: clang, configuration: Debug }
+          - { os: ubuntu-latest, compiler: clang, configuration: Release }
+          - { os: windows-latest, compiler: msvc, configuration: Debug }
+          - { os: windows-latest, compiler: msvc, configuration: Release }
+          - { os: ubuntu-latest, compiler: gcc-asan, configuration: Debug }
+          - { os: ubuntu-latest, compiler: gcc-ubsan, configuration: Debug }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (GCC/Clang)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          compiler="${{ matrix.compiler }}"
+          flags=""
+          if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
+          if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
+          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
+      - name: Configure (MSVC)
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
+      - name: Compile preserved module implementations
+        run: cmake --build build --config ${{ matrix.configuration }} --target regulenta_module_sources --parallel 2
+      - name: Run tests
+        run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure

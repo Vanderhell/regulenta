@@ -1,34 +1,37 @@
+<p align="center"><img src="assets/banner.svg" alt="Regulenta — Control state, debounce, hysteresis, limits and retry policy"></p>
+
 # Regulenta
 
-**Collection II status: imported for review; not release-ready.**
+**Control state, debounce, hysteresis, limits and retry policy.**
 
-Control state debounce hysteresis limits and retry policy.
+> **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
-This standalone project tree was generated from the PrimitiveCore candidate
-catalog. It contains 38 candidate package directories. The
-package sources and their original tests/hardware records are preserved in
-`modules/`; staged C sources are in `src/`, public headers in `include/`, and
-imported test executables are registered with CTest. `catalog/modules.csv`
-records the source path and assignment evidence for every candidate.
+## At a glance
 
-Initial artifact counts: 36 candidates with headers,
-36 with C sources, 33 with
-C test sources, and 17 with an existing ESP32-S3
-result record. Imported hardware reports are historical evidence, not a new
-run on this project build. 34 malformed generated source include lines
-were repaired in the staged copies to point at that module's matching public
-header; original packages under `modules/` retain provenance. No algorithm was
-changed by this staging script.
+- Public callable names inventoried: **37** ([API reference](docs/API_REFERENCE.md)).
+- Candidate packages: **38** (`catalog/modules.csv`). Candidate count is not public API count.
+- Root CTest source files: **37**; direct-call inventory **30 root / 32 module-test / 5 not located**.
+- C99 static library with public headers under `include/`.
+- License: Apache-2.0; copyright notice: Vanderhell.
 
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON
+cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-The imported package tests are initial smoke/boundary tests. This project still
-requires independent audit, direct-API coverage review, differential/property
-tests, compiler/sanitizer validation, documentation review, and current device
-validation before a release claim.
+See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family guide](docs/FAMILY_GUIDE.md), [Architecture and integration](docs/ARCHITECTURE.md), [Performance](docs/PERFORMANCE.md), and [Audit](docs/AUDIT.md).
+
+## Embedded validation
+
+COM36 ESP32-S3 project marker `REGULENTA_ALL31_PASS`: 31 compiled root-test programs passed in the recorded run. This is not per-API hardware coverage. Per-API cycles and isolated library memory are not measured.
+
+## Suggested repository topics
+
+`c99`, `embedded`, `no-os`, `primitivecore`, `vanderhell`, `regulenta`
+
+## License
+
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

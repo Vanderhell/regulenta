@@ -1,5 +1,6 @@
 #include "../include/pc_glitch_count_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 int main(void) {
     uint32_t n=0u;

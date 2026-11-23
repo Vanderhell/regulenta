@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdint.h>
 #include "pc_classify_hysteresis_u32.h"
 int main(void){uint32_t s[2]={1u,2u};uint8_t next=9u;

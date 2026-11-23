@@ -1,5 +1,6 @@
 #include "pc_pid_derivative_on_measurement_q.h"
 #include <limits.h>
+#include <stddef.h>
 #include <stdint.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 static uint32_t next(uint32_t *s){*s=*s*1664525u+1013904223u;return *s;}

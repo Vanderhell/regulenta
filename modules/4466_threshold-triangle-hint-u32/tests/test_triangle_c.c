@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_threshold_triangle_hint_u32.h"
 
 #include <stdio.h>

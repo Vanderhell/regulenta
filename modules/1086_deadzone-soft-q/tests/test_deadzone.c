@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <stdint.h>
 #include <limits.h>
 #include <stdio.h>
-#include "../include/deadzone_soft_q.h"
+#include "pc_deadzone_soft_q.h"
 static int check(int32_t x, int32_t d) {
     int32_t y;
     if (!pc_deadzone_soft_q_experiment(x, d, &y)) return 1;

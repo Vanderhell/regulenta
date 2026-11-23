@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/pc_threshold_release_time_u32.h"
 #include <assert.h>
 #include <limits.h>
