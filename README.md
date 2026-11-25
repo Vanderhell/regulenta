@@ -2,16 +2,15 @@
 
 # Regulenta
 
+Checked limits, state qualification, hysteresis, and bounded control helpers.
 
-> **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
+## Capabilities
 
-## At a glance
+The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
 
-- Public callable names inventoried: **37** ([API reference](docs/API_REFERENCE.md)).
-- Candidate packages: **38** (`catalog/modules.csv`). Candidate count is not public API count.
-- Root CTest source files: **37**; direct-call inventory **30 root / 32 module-test / 5 not located**.
-- C99 static library with public headers under `include/`.
-- License: Apache-2.0; copyright notice: Vanderhell.
+- C99 implementation with caller-owned inputs, outputs, and state
+- Separate source translation units for selective integration
+- No required operating-system service or dynamic allocation
 
 ## Build and test
 
@@ -21,12 +20,20 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family guide](docs/FAMILY_GUIDE.md), [Architecture and integration](docs/ARCHITECTURE.md), [Performance](docs/PERFORMANCE.md), and [Audit](docs/AUDIT.md).
+For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
 
-## Embedded validation
+## Validation status
 
-Historical COM36 ESP32-S3 project-suite marker `REGULENTA_ALL31_PASS` covered 31 compiled root test programs on 2026-11-19. This is historical suite evidence, not current hardware verification and not individual hardware evidence for every API. Current status: **HW NOT VERIFIED** (COM36 was not present in the 2026-11-23 inventory). Per-API cycles and isolated library flash/RAM/stack measurements are **NOT MEASURED**.
+The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/regulenta/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+
+## Documentation
+
+- [API reference](docs/API_REFERENCE.md)
+- [Functional guide](docs/FAMILY_GUIDE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Testing](docs/TESTING.md)
+- [Performance](docs/PERFORMANCE.md)
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
