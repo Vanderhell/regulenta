@@ -1,0 +1,8 @@
+# Local build products
+/build*/
+/install-*/
+*.log
+*.obj
+*.o
+*.exe
+CMakeUserPresets.json

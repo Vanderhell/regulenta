@@ -1,34 +1,45 @@
-# Regulenta Testing
+﻿# Regulenta testing and validation
 
-## Reproduce the strict C99 host checks
+## Build commands
+
+Tests are opt-in. The root option names are library-specific:
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DREGULENTA_BUILD_TESTS=ON -DREGULENTA_BUILD_ARCHIVED_TESTS=ON -DREGULENTA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+Use a separate build directory with `-DCMAKE_BUILD_TYPE=Release` for Release. Tests use explicit return-code checks or compile with assertions enabled (`-UNDEBUG` / `/UNDEBUG`), so checks stay active in Release.
 
-- GCC 16.1.0 Debug/Release: PASS (74 / 74 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (74 / 74 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 37.
-- Direct-call inventory: 30/37 names occur in root CTest source files; 32 have a direct call in preserved module test sources; 5 have no located direct call.
+`REGULENTA_BUILD_INT128_REFERENCE_TESTS` enables optional oracle tests using compiler-supported 128-bit integer extensions. These are not part of the portable C99 production target.
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+## Current direct coverage
 
-## ESP32-S3 evidence
+- Public callable operations: **36/36 directly called** from CTest-enabled root tests.
+- Individual C public-header checks: 36; all public headers also compile together in one C++ translation unit and link against the C library.
+- Direct backoff coverage: deterministic boundary and invalid-input checks plus 100,000 fixed-seed cases for each of deterministic jitter, retry-count-fit, total delay and watchdog mask checking.
+- Deadzone soft and foldback clip: each has deterministic boundary/error checks and 100,000 fixed-seed differential cases against test-local mathematical references.
+- Preserved oracle suite: enabled by `REGULENTA_BUILD_ARCHIVED_TESTS`; it executes against the current library with test-only compatibility mappings. One orphan PID integral-clamp test has no matching public implementation and is not registered.
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+Direct-call coverage does not by itself prove full semantic or exhaustive correctness. The project has not completed a manual independent contract audit of every operation.
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `REGULENTA_ALL31_PASS` — 31 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+## Executed host results
+
+On this working revision, with `REGULENTA_STRICT_WARNINGS=ON`, the root public-header tests, C++ integration test, direct API tests and preserved oracle tests each reported **114/114 PASS** in:
+
+| Toolchain | Debug | Release |
+|---|---:|---:|
+| GCC 16.1.0 (MinGW-w64) | PASS | PASS |
+| ClangCL 19.1.5 | PASS | PASS |
+| MSVC 19.42.34444 | PASS | PASS |
+
+Standalone Clang 22.1.8 was attempted with the available Windows Ninja environment, but compiler probing could not link because Windows `oldnames.lib` and `msvcrtd.lib` were unavailable to that driver. This is recorded as **NOT RUN**, not as a library failure or a pass. ClangCL supplied the executed Clang-family configurations.
+
+GCC AddressSanitizer and UndefinedBehaviorSanitizer were **NOT RUN** locally: the installed GCC reports only the unresolved runtime names `libasan` and `libubsan`, and a compile/link probe failed because those libraries are absent. The GitHub Actions sanitizer jobs are the remaining executable route and must be checked on the final pushed revision.
+
+## Hardware
+
+Current API-level ESP32-S3 result: **HW NOT VERIFIED**. The connected serial-capable device could not be conclusively identified as an authorized test board; no firmware or device data was changed. Per-API hardware checks and cycle measurements are not available for this source revision.
+
+A historical firmware run recorded a project marker for 31 test programs. It predates this namespace/build migration and does not establish current-revision or per-API hardware coverage.

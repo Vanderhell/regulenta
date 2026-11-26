@@ -1,17 +1,29 @@
-# Regulenta Audit register
+﻿# Regulenta audit register
 
-## Scope and current evidence
+## Inventory and migration status
 
-- Project scope: Control state, debounce, hysteresis, limits and retry policy.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 37.
-- Candidate package assignments: 38; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 37.
-- Direct-call scan: 30 root-test source, 32 preserved module-test source, 5 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Current public surface: 36 callable functions across 36 self-contained headers, each matched to one production translation unit.
+- Private helper declarations in the original header set (`timeout_backoff_cap_u32`, `splitmix32_step`) were not public operations and had no matching implementation in this product source snapshot. The three backoff APIs that depended on these unresolved external helpers could not be linked independently.
+- The missing helpers are now private `static inline` implementations in `src/internal/backoff_helpers.h`; their arithmetic is bounded before shifting, and the SplitMix32 word transform matches the original shared helper. The public APIs retain their argument and result contracts.
+- The old 111-file public/internal header tree was preserved byte-identically under `tests/legacy_include_migration/`. Historical module test/source snapshots were moved beneath `tests/oracle/legacy_modules/` and remain opt-in.
+- Two APIs received stable product names `regulenta_deadzone_soft_q` and `regulenta_foldback_clip_i32` during namespace migration. Their former spellings remain only in test compatibility mappings. Each now has direct fixed-seed and boundary tests.
+- The product API and CMake targets use the `regulenta_` / `Regulenta::` namespace. The production source list is explicit.
+- A whitespace- and namespace-normalized comparison of current function bodies with preserved source snapshots is identical for 35/36 APIs. The remaining deterministic-jitter body now calls private inline helpers instead of the unavailable external helpers; their SplitMix32 transform and capped-shift behavior were checked against the independent shared helper sources. No other production algorithm body changed.
+
+## Findings
+
+| ID | Classification | Finding | Action/evidence |
+|---|---|---|---|
+| R-01 | BUG | Three backoff implementations referenced two declared but undefined shared helpers, preventing standalone linking of those operations. | Replaced external references with private inline helpers. Direct enabled tests exercise the APIs; current strict GCC, ClangCL and MSVC matrices pass. |
+| R-02 | TEST GAP | Four backoff/watchdog APIs lacked direct root-test calls. Two additionally renamed APIs lacked direct calls in the new root test set. | Added direct tests including deterministic boundary checks and fixed-seed 100,000-case loops. Public direct inventory is now 36/36. |
+| R-03 | DOC/BUILD | Previous test documentation reported a 37-function count and obsolete generic CMake option names. | Corrected inventory to 36 implemented public callables and documented library-specific options and actual validation evidence. |
+| R-04 | TEST SCOPE | One historical PID integral-clamp test has no matching public operation or implementation. | Preserved but excluded from the CTest run; not counted as an API or pass. |
 
 ## Remaining audit work
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 5 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+- A complete independent manual review of every mathematical contract and all invalid-input/aliasing conditions remains incomplete.
+- Sanitizers have not executed in the local environment. Remote GitHub Actions sanitizer jobs must be inspected on the final commit; if billing blocks them, report that as a blocker.
+- Current ESP32-S3 API-level tests, cycle, flash, RAM and stack measurements remain unverified/not measured.
+- Standalone Clang with the local Windows GNU-style driver could not link during toolchain probing; ClangCL Debug/Release passed.
+
+Overall audit status: **PARTIAL**. Do not label release-ready until remaining gates are actually cleared.

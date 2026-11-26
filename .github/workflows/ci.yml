@@ -21,25 +21,49 @@ jobs:
           - { os: ubuntu-latest, compiler: clang, configuration: Release }
           - { os: windows-latest, compiler: msvc, configuration: Debug }
           - { os: windows-latest, compiler: msvc, configuration: Release }
-          - { os: ubuntu-latest, compiler: gcc-asan, configuration: Debug }
-          - { os: ubuntu-latest, compiler: gcc-ubsan, configuration: Debug }
     steps:
       - uses: actions/checkout@v4
-      - name: Configure (GCC/Clang)
+      - name: Configure GCC or Clang
         if: runner.os != 'Windows'
-        shell: bash
-        run: |
-          compiler="${{ matrix.compiler }}"
-          flags=""
-          if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
-          if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
-          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
-      - name: Configure (MSVC)
+        run: >-
+          cmake -S . -B build
+          -DCMAKE_C_COMPILER=${{ matrix.compiler }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
+          -DCMAKE_BUILD_TYPE=${{ matrix.configuration }}
+          -DREGULENTA_BUILD_TESTS=ON
+          -DREGULENTA_BUILD_ARCHIVED_TESTS=ON
+          -DREGULENTA_BUILD_INT128_REFERENCE_TESTS=ON
+          -DREGULENTA_STRICT_WARNINGS=ON
+      - name: Configure MSVC
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON
+        run: cmake -S . -B build -DREGULENTA_BUILD_TESTS=ON -DREGULENTA_BUILD_ARCHIVED_TESTS=ON -DREGULENTA_STRICT_WARNINGS=ON
       - name: Build
         run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
-      - name: Compile preserved module implementations
-        run: cmake --build build --config ${{ matrix.configuration }} --target regulenta_module_sources --parallel 2
-      - name: Run tests
+      - name: Test
         run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
+
+  sanitizers:
+    name: GCC ${{ matrix.sanitizer }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [address, undefined]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >-
+          cmake -S . -B build
+          -DCMAKE_C_COMPILER=gcc
+          -DCMAKE_CXX_COMPILER=g++
+          -DCMAKE_BUILD_TYPE=Debug
+          -DREGULENTA_BUILD_TESTS=ON
+          -DREGULENTA_BUILD_ARCHIVED_TESTS=ON
+          -DREGULENTA_BUILD_INT128_REFERENCE_TESTS=ON
+          -DREGULENTA_STRICT_WARNINGS=ON
+          -DCMAKE_C_FLAGS="-fsanitize=${{ matrix.sanitizer }} -fno-omit-frame-pointer"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=${{ matrix.sanitizer }}"
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

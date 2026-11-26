@@ -1,2 +1,0 @@
-#include "pc_weighted_choice_threshold_u32.h"
-bool pc_weighted_choice_threshold_u32(const uint32_t*w,size_t n,uint32_t threshold,uint32_t*out){if(!w||!out||n==0u||n>32u)return false;uint64_t total=0u;for(size_t i=0;i<n;i++){total+=w[i];if(total>UINT32_MAX)return false;}if(total==0u||threshold>=total)return false;uint32_t cumulative=0u;for(size_t i=0;i<n;i++){cumulative+=w[i];if(threshold<cumulative){*out=(uint32_t)i;return true;}}return false;}
