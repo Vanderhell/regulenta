@@ -36,7 +36,7 @@ On this working revision, with `REGULENTA_STRICT_WARNINGS=ON`, the root public-h
 
 Standalone Clang 22.1.8 was attempted with the available Windows Ninja environment, but compiler probing could not link because Windows `oldnames.lib` and `msvcrtd.lib` were unavailable to that driver. This is recorded as **NOT RUN**, not as a library failure or a pass. ClangCL supplied the executed Clang-family configurations.
 
-GCC AddressSanitizer and UndefinedBehaviorSanitizer were **NOT RUN** locally: the installed GCC reports only the unresolved runtime names `libasan` and `libubsan`, and a compile/link probe failed because those libraries are absent. The GitHub Actions sanitizer jobs are the remaining executable route and must be checked on the final pushed revision.
+GCC AddressSanitizer and UndefinedBehaviorSanitizer were **NOT RUN** locally: the installed GCC reports only the unresolved runtime names `libasan` and `libubsan`, and a compile/link probe failed because those libraries are absent. The exact pushed revision `5da10d82c001853c0490ff8f55b7069902fdd512` has Actions run [45831789237](https://github.com/Vanderhell/regulenta/actions/runs/45831789237), attempt 2. All eight jobs concluded `failure` before any job step ran; the run API exposed no logs or cause. Therefore remote GCC/Clang/MSVC and sanitizer checks are **NOT RUN**, not code-test failures and not a CI pass.
 
 ## Hardware
 

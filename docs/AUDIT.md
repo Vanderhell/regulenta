@@ -22,7 +22,7 @@
 ## Remaining audit work
 
 - A complete independent manual review of every mathematical contract and all invalid-input/aliasing conditions remains incomplete.
-- Sanitizers have not executed in the local environment. Remote GitHub Actions sanitizer jobs must be inspected on the final commit; if billing blocks them, report that as a blocker.
+- Sanitizers have not executed locally. On commit `5da10d82c001853c0490ff8f55b7069902fdd512`, Actions run 45831789237 (attempt 2) marked all eight jobs failed before any step; the GitHub run API provided no logs or reason. Remote compiler and sanitizer checks are therefore NOT RUN, not a pass.
 - Current ESP32-S3 API-level tests, cycle, flash, RAM and stack measurements remain unverified/not measured.
 - Standalone Clang with the local Windows GNU-style driver could not link during toolchain probing; ClangCL Debug/Release passed.
 
