@@ -26,7 +26,9 @@ Direct-call coverage does not by itself prove full semantic or exhaustive correc
 
 ## Executed host results
 
-On this working revision, with `REGULENTA_STRICT_WARNINGS=ON`, the root public-header tests, C++ integration test, direct API tests and preserved oracle tests each reported **114/114 PASS** in:
+Current source revision, GCC 16.1.0, `REGULENTA_STRICT_WARNINGS=ON`, C99: Debug and Release each passed **115/115 CTest** entries, including the newly added backoff saturation differential test and preserved oracle tests. Clang 22.1.8 GNU Windows target compiled and ran that test with both backoff implementations under `-fsanitize=undefined -fsanitize-trap=all`; this is targeted trap instrumentation only, not a full-library sanitizer run.
+
+The preceding full toolchain matrix, before the new test file, reported **114/114 PASS** in each configuration:
 
 | Toolchain | Debug | Release |
 |---|---:|---:|

@@ -18,7 +18,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/backoff_fibonacci_u32.c`
 - Declaration: `bool regulenta_backoff_fibonacci_u32(uint32_t retry_index, uint32_t initial_delay, uint32_t maximum_delay, uint32_t *delay);`
 - Contract: Return a capped Fibonacci retry delay. retry_index is zero-based and the sequence is initial, initial, 2*initial, 3*initial, ... . initial_delay must not exceed maximum_delay. On invalid input, return false without modifying delay. Zero initial/max are valid.
-- Direct test(s): `tests/backoff_fibonacci_u32_test_backoff.c`
+- Direct test(s): `tests/backoff_fibonacci_u32_test_backoff.c`, `tests/backoff_saturation_differential.c` (100,000 fixed-seed cases; exact uint64 recurrence oracle and UINT32_MAX retry boundary).
 
 ## `regulenta_backoff_retry_count_fit_u32`
 
@@ -210,7 +210,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/retry_backoff_exponential_u32.c`
 - Declaration: `bool regulenta_retry_backoff_exponential_u32(uint32_t retry_index, uint32_t initial_delay, uint32_t maximum_delay, uint32_t *delay);`
 - Contract: Return min(initial_delay * 2^retry_index, maximum_delay). The retry index is zero-based; zero initial delay and zero maximum are valid when ordered. If output is null or initial_delay > maximum_delay, return false unchanged.
-- Direct test(s): `tests/retry_backoff_exponential_u32_test_basic.c`
+- Direct test(s): `tests/retry_backoff_exponential_u32_test_basic.c`, `tests/backoff_saturation_differential.c` (100,000 fixed-seed cases; uint64 product reference, saturation and retry-index boundaries).
 
 ## `regulenta_retry_backoff_linear_u32`
 

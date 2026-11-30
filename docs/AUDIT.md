@@ -19,10 +19,16 @@
 | R-03 | DOC/BUILD | Previous test documentation reported a 37-function count and obsolete generic CMake option names. | Corrected inventory to 36 implemented public callables and documented library-specific options and actual validation evidence. |
 | R-04 | TEST SCOPE | One historical PID integral-clamp test has no matching public operation or implementation. | Preserved but excluded from the CTest run; not counted as an API or pass. |
 
+## Additional current-source evidence - 2026-11-30
+
+- Added `tests/backoff_saturation_differential.c` for exponential and Fibonacci backoff. It covers selected retry boundaries through `UINT32_MAX`, full-width deterministic samples (100,000 per API), independent uint64 references, saturation, invalid ordered bounds and output preservation. GCC 16.1.0 strict C99 Debug and Release each passed **115/115 CTest** entries.
+- Targeted Clang 22.1.8 GNU Windows undefined-behavior trap instrumentation of the new test plus both production implementations passed. This is path-limited instrumentation, not full UBSan. No production defect was found and algorithms were unchanged.
+- Previous MSVC/ClangCL 114/114 results predate this test addition. Current ASan, full-library UBSan, remote Actions and hardware remain unverified/not run.
+
 ## Remaining audit work
 
 - A complete independent manual review of every mathematical contract and all invalid-input/aliasing conditions remains incomplete.
-- Sanitizers have not executed locally. On commit `5da10d82c001853c0490ff8f55b7069902fdd512`, Actions run 45831789237 (attempt 2) marked all eight jobs failed before any step; the GitHub run API provided no logs or reason. Remote compiler and sanitizer checks are therefore NOT RUN, not a pass.
+- Full-library sanitizer runs have not executed locally. On commit `5da10d82c001853c0490ff8f55b7069902fdd512`, Actions run 45831789237 (attempt 2) marked all eight jobs failed before any step; the GitHub run API provided no logs or reason. Remote compiler and sanitizer checks are therefore NOT RUN, not a pass.
 - Current ESP32-S3 API-level tests, cycle, flash, RAM and stack measurements remain unverified/not measured.
 - Standalone Clang with the local Windows GNU-style driver could not link during toolchain probing; ClangCL Debug/Release passed.
 
