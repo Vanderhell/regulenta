@@ -26,7 +26,7 @@ Direct-call coverage does not by itself prove full semantic or exhaustive correc
 
 ## Executed host results
 
-Current source revision, GCC 16.1.0, `REGULENTA_STRICT_WARNINGS=ON`, C99: Debug and Release each passed **117/117 CTest** entries, including the backoff, classifier and time-state differential tests plus preserved oracle tests. Clang 22.1.8 GNU Windows target compiled and ran the new differential test programs with their production implementations under `-fsanitize=undefined -fsanitize-trap=all`; this is targeted trap instrumentation only, not a full-library sanitizer run.
+Current source revision, GCC 16.1.0, `REGULENTA_STRICT_WARNINGS=ON`, C99: Debug and Release each passed **118/118 CTest** entries, including the backoff, classifier, time-state and PID tuning differential tests plus preserved oracle tests. Clang 22.1.8 GNU Windows target compiled and ran the new differential test programs with their production implementations under `-fsanitize=undefined -fsanitize-trap=all`; this is targeted trap instrumentation only, not a full-library sanitizer run.
 
 The preceding full toolchain matrix, before the new test file, reported **114/114 PASS** in each configuration:
 

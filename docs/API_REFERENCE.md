@@ -162,7 +162,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/pid_tune_ty_pi_q.c`
 - Declaration: `bool regulenta_pid_tune_ty_pi_q(int32_t ku_q16_16, int32_t pu_q16_16, int32_t *kp_q16_16, int32_t *ti_q16_16);`
 - Contract: Q16.16 standard-form Tyreus-Luyben PI: Kp=Ku/3.2, Ti=2.2 Pu.
-- Direct test(s): `tests/pid_tune_ty_pi_q_test_ty_pi.c`
+- Direct test(s): `tests/pid_tune_ty_pi_q_test_ty_pi.c`, `tests/pid_tuning_differential.c` (100,000 fixed-seed inputs, exact binary-search nearest-even oracle and atomic failure checks).
 
 ## `regulenta_pid_tune_ty_pid_q`
 
@@ -170,7 +170,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/pid_tune_ty_pid_q.c`
 - Declaration: `bool regulenta_pid_tune_ty_pid_q(int32_t ku_q16_16, int32_t pu_q16_16, int32_t *kp_q16_16, int32_t *ti_q16_16, int32_t *td_q16_16);`
 - Contract: Q16.16 standard-form Tyreus-Luyben PID: Kp=5/11 Ku, Ti=11/5 Pu, Td=10/63 Pu.
-- Direct test(s): `tests/pid_tune_ty_pid_q_test_ty_pid.c`
+- Direct test(s): `tests/pid_tune_ty_pid_q_test_ty_pid.c`, `tests/pid_tuning_differential.c` (100,000 fixed-seed inputs, exact binary-search nearest-even oracle and atomic failure checks).
 
 ## `regulenta_pid_tune_zn_pi_q`
 
@@ -178,7 +178,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/pid_tune_zn_pi_q.c`
 - Declaration: `bool regulenta_pid_tune_zn_pi_q(int32_t ku_q16_16, int32_t pu_q16_16, int32_t *kp_q16_16, int32_t *ti_q16_16);`
 - Contract: Q16.16 standard-form PI: Kp=9/20 Ku, Ti=5/6 Pu; nearest-even.
-- Direct test(s): `tests/pid_tune_zn_pi_q_test_zn_pi.c`
+- Direct test(s): `tests/pid_tune_zn_pi_q_test_zn_pi.c`, `tests/pid_tuning_differential.c` (100,000 fixed-seed inputs, exact binary-search nearest-even oracle and atomic failure checks).
 
 ## `regulenta_pid_tune_zn_pid_q`
 
@@ -186,7 +186,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/pid_tune_zn_pid_q.c`
 - Declaration: `bool regulenta_pid_tune_zn_pid_q(int32_t ku_q16_16, int32_t pu_q16_16, int32_t *kp_q16_16, int32_t *ti_q16_16, int32_t *td_q16_16);`
 - Contract: Q16.16 standard-form PID: Kp=3/5 Ku, Ti=Pu/2, Td=Pu/8.
-- Direct test(s): `tests/pid_tune_zn_pid_q_test_zn_pid.c`
+- Direct test(s): `tests/pid_tune_zn_pid_q_test_zn_pid.c`, `tests/pid_tuning_differential.c` (100,000 fixed-seed inputs, exact binary-search nearest-even oracle and atomic failure checks).
 
 ## `regulenta_quantize_deadzone_i32`
 
