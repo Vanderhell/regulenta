@@ -42,7 +42,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/classify_hysteresis_u32.c`
 - Declaration: `bool regulenta_classify_hysteresis_u32(const uint32_t *scores, uint8_t count, uint8_t current_class, uint32_t min_switch_delta, uint8_t *next_class);`
 - Contract: Keep current_class unless another score exceeds it by at least min_switch_delta. Ties retain current; equal challenger scores choose lowest input index. Counts are 2..8. Invalid input preserves next_class.
-- Direct test(s): `tests/classify_hysteresis_u32_hysteresis_cli.c`, `tests/classify_hysteresis_u32_longrun.c`, `tests/classify_hysteresis_u32_test_api_contract.c`
+- Direct test(s): `tests/classify_hysteresis_u32_hysteresis_cli.c`, `tests/classify_hysteresis_u32_longrun.c`, `tests/classify_hysteresis_u32_test_api_contract.c`, `tests/classify_hysteresis_differential.c` (exhaustive small score arrays and 100,000 fixed-seed full-width cases against a two-pass maximum/tie oracle).
 
 ## `regulenta_control_output_slew_i32`
 

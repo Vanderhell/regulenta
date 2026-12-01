@@ -24,6 +24,7 @@
 - Added `tests/backoff_saturation_differential.c` for exponential and Fibonacci backoff. It covers selected retry boundaries through `UINT32_MAX`, full-width deterministic samples (100,000 per API), independent uint64 references, saturation, invalid ordered bounds and output preservation. GCC 16.1.0 strict C99 Debug and Release each passed **115/115 CTest** entries.
 - Targeted Clang 22.1.8 GNU Windows undefined-behavior trap instrumentation of the new test plus both production implementations passed. This is path-limited instrumentation, not full UBSan. No production defect was found and algorithms were unchanged.
 - Previous MSVC/ClangCL 114/114 results predate this test addition. Current ASan, full-library UBSan, remote Actions and hardware remain unverified/not run.
+- Added `tests/classify_hysteresis_differential.c`: exhaustive score arrays over values 0..3 for class counts 2..4, every current class and switch delta 0..4, plus 100,000 fixed-seed full-width cases for counts 2..8. Its independent two-pass oracle finds the global maximum first, retains current on a maximum tie, otherwise switches only when the configured margin is met. Invalid input and output preservation are checked. GCC 16.1.0 strict C99 Debug/Release full suites each passed **116/116**; targeted Clang 22.1.8 undefined-behavior trap instrumentation passed. No production bug was reproduced. The preceding complete MSVC/Clang matrix has not been rerun.
 
 ## Remaining audit work
 
