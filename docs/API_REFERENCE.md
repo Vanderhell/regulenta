@@ -82,7 +82,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/debounce_time_bool.c`
 - Declaration: `bool regulenta_debounce_time_bool(regulenta_debounce_time_state *state, uint32_t now, uint32_t delay, bool sample, bool *stable);`
 - Contract: Initialize state with {0u, 0u, false}. delay must be in [1, 2^31-1].
-- Direct test(s): `tests/debounce_time_bool_test.c`
+- Direct test(s): `tests/debounce_time_bool_test.c`, `tests/time_state_differential.c` (100,000 fixed-seed state transitions against an absolute-time model; timer-wrap threshold cases).
 
 ## `regulenta_event_rate_limit_u32`
 
@@ -90,7 +90,7 @@ The header contract text and function declaration below are authoritative. Where
 - Implementation: `src/event_rate_limit_u32.c`
 - Declaration: `bool regulenta_event_rate_limit_u32(regulenta_event_rate_state *state, uint32_t now, uint32_t window_ticks, uint32_t max_events, bool *accepted);`
 - Contract: Admit at most max_events in each fixed window anchored by its first accepted event.
-- Direct test(s): `tests/event_rate_limit_u32_test.c`
+- Direct test(s): `tests/event_rate_limit_u32_test.c`, `tests/time_state_differential.c` (100,000 fixed-seed state transitions against an absolute-time model; fixed-window wrap cases).
 
 ## `regulenta_event_refractory_gate_u32`
 
