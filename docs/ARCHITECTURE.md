@@ -4,10 +4,9 @@
 
 - `include/regulenta/` contains the self-contained public C99 headers.
 - `src/` contains one production translation unit per public operation; `src/internal/` contains private, header-only support used within this standalone library.
-- `tests/` contains direct product tests. `tests/oracle/legacy_modules/` holds preserved upstream test and source snapshots for optional historical oracle execution; it is not part of the production target.
-- `tests/legacy_include_migration/` is test-only compatibility input. The original 111 public and internal header files were compared byte-for-byte with the repository's pre-migration Git tree.
+- `tests/` contains direct behavioral tests and independent reference checks. Test sources are excluded from installation and the production target.
 
-The installed target is `Regulenta::Regulenta`; the build-tree alias is the same. CMake lists production translation units explicitly. Tests, archived oracle tests and examples are opt-in.
+The installed target is `Regulenta::Regulenta`; the build-tree alias is the same. CMake lists production translation units explicitly. Tests, reference checks and examples are opt-in.
 
 ## CMake use
 
