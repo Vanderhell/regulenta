@@ -19,6 +19,7 @@ Use a separate build directory with `-DCMAKE_BUILD_TYPE=Release` for Release. Te
 - Direct backoff coverage: deterministic boundary and invalid-input checks plus 100,000 fixed-seed cases for each of deterministic jitter, retry-count-fit, total delay and watchdog mask checking.
 - Deadzone soft and foldback clip: each has deterministic boundary/error checks and 100,000 fixed-seed differential cases against test-local mathematical references.
 - Symmetric hysteresis: exhaustive small-range transitions, exact lower/upper threshold checks, extreme centers/radii, invalid-input preservation, and 100,000 deterministic full-width transitions against a widened mathematical state-transition reference. Its checks use explicit return-code handling and remain active in Release.
+- Threshold release timer: explicit state-sequence checks across `UINT32_MAX` wrap, threshold cancellation, exact delay expiry, invalid-state preservation and 100,000 deterministic state transitions against an independent contract model. Its checks use explicit return-code handling and remain active in Release.
 - The reference tests execute against the current public library. One PID integral-clamp case has no matching public API and is not registered.
 
 Direct-call coverage does not by itself prove full semantic or exhaustive correctness. The project has not completed a manual independent contract audit of every operation.
