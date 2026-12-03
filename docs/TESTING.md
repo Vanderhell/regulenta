@@ -23,6 +23,7 @@ Use a separate build directory with `-DCMAKE_BUILD_TYPE=Release` for Release. Te
 - Linear retry backoff: boundary and invalid-input/output-preservation checks plus 100,000 fixed-seed cases compared with a widened `uint64_t` formula `min(initial + index * increment, maximum)`. Checks remain active in Release.
 - Exponential retry backoff: boundary and invalid-input/output-preservation checks plus 100,000 fixed-seed cases compared with an independent `uint64_t` repeated-doubling model capped at the requested maximum. Checks remain active in Release.
 - Ziegler–Nichols and Tyreus–Luyben PI/PID tuning: the four direct test programs use explicit failure checks in Debug and Release, with documented coefficient vectors, invalid inputs, output preservation and pointer alias rejection.
+- Queue hysteresis: exact lower/upper threshold transitions, invalid threshold ordering and null-state handling, plus 100,000 fixed-seed full-width transitions against a separate state-machine model; checks remain active in Release.
 - The reference tests execute against the current public library. One PID integral-clamp case has no matching public API and is not registered.
 
 Direct-call coverage does not by itself prove full semantic or exhaustive correctness. The project has not completed a manual independent contract audit of every operation.

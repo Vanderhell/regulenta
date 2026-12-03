@@ -52,3 +52,8 @@ No additional production algorithm defect has been reproduced.
 - Four PID tuning tests (Ziegler–Nichols and Tyreus–Luyben PI/PID) were also
   changed from `assert` to explicit active checks. They and the complete 80-test
   standard suite passed in Debug and Release. Production code was unchanged.
+- Queue hysteresis test now uses active checks and covers threshold edges,
+  invalid-input state preservation, and 100,000 deterministic full-width
+  state transitions against an independent model. The complete standard suite
+  passed 80/80 in GCC Debug and Release after this update; production code was
+  unchanged.
