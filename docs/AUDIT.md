@@ -49,3 +49,6 @@ No additional production algorithm defect has been reproduced.
   16.1.0 with strict warnings in Debug and Release (80/80 in each run;
   archived tests disabled). Other compilers, sanitizers, and hardware were not
   rerun for this update.
+- Four PID tuning tests (Ziegler–Nichols and Tyreus–Luyben PI/PID) were also
+  changed from `assert` to explicit active checks. They and the complete 80-test
+  standard suite passed in Debug and Release. Production code was unchanged.
