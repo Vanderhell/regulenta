@@ -35,3 +35,17 @@ No additional production algorithm defect has been reproduced.
 - Current-source ASan/UBSan and ESP32-S3 validation: **NOT VERIFIED**.
 - Current API-level cycles and isolated flash, static RAM, and stack:
   **NOT MEASURED**.
+
+## 2026-12-03 retry backoff Release-test update
+
+- The direct tests for `regulenta_retry_backoff_linear_u32` and
+  `regulenta_retry_backoff_exponential_u32` now use explicit checks, so test
+  outcomes do not depend on `assert` or `NDEBUG`.
+- Each test includes 100,000 fixed-seed differential cases against a distinct
+  widened reference model, targeted boundaries, null-output rejection, and
+  unchanged-output checks on invalid ranges. Production implementations were
+  not modified.
+- Updated backoff tests and the current standard CTest suite passed under GCC
+  16.1.0 with strict warnings in Debug and Release (80/80 in each run;
+  archived tests disabled). Other compilers, sanitizers, and hardware were not
+  rerun for this update.
