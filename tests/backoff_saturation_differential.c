@@ -1,8 +1,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "regulenta/backoff_fibonacci_u32.h"
-#include "regulenta/retry_backoff_exponential_u32.h"
+#include <regulenta/backoff_fibonacci_u32.h>
+#include <regulenta/retry_backoff_exponential_u32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

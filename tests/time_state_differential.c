@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stdint.h>
-#include "regulenta/debounce_time_bool.h"
-#include "regulenta/event_rate_limit_u32.h"
+#include <regulenta/debounce_time_bool.h>
+#include <regulenta/event_rate_limit_u32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

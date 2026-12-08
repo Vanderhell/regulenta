@@ -1,10 +1,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "regulenta/pid_tune_ty_pi_q.h"
-#include "regulenta/pid_tune_ty_pid_q.h"
-#include "regulenta/pid_tune_zn_pi_q.h"
-#include "regulenta/pid_tune_zn_pid_q.h"
+#include <regulenta/pid_tune_ty_pi_q.h>
+#include <regulenta/pid_tune_ty_pid_q.h>
+#include <regulenta/pid_tune_zn_pi_q.h>
+#include <regulenta/pid_tune_zn_pid_q.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

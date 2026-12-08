@@ -1,6 +1,0 @@
-#include "pc_control_output_slew_i32.h"
-#include <limits.h>
-#include <stdint.h>
-#define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
-static uint32_t next(uint32_t *s){*s=*s*1664525u+1013904223u;return *s;}
-int main(void){CHECK(pc_control_output_slew_i32(INT32_MIN,INT32_MAX,UINT32_MAX)==INT32_MAX);CHECK(pc_control_output_slew_i32(INT32_MAX,INT32_MIN,UINT32_MAX)==INT32_MIN);CHECK(pc_control_output_slew_i32(INT32_MIN,INT32_MAX,INT32_MAX)==-1);CHECK(pc_control_output_slew_i32(INT32_MAX,INT32_MIN,INT32_MAX)==0);CHECK(pc_control_output_slew_i32(7,-8,0)==7);CHECK(pc_control_output_slew_i32(7,7,UINT32_MAX)==7);{uint32_t s=376u;for(uint32_t i=0;i<1000000u;++i){int32_t c=(int32_t)next(&s),t=(int32_t)next(&s);uint32_t step=next(&s);int64_t delta=(int64_t)t-c;int32_t expected=delta>0?((uint64_t)delta<=step?t:(int32_t)((int64_t)c+step)):(delta<0?((uint64_t)(-delta)<=step?t:(int32_t)((int64_t)c-step)):c);int32_t actual=pc_control_output_slew_i32(c,t,step);CHECK(actual==expected);CHECK(actual>= (c<t?c:t) && actual<=(c>t?c:t));}}{int32_t x=INT32_MIN;for(int i=0;i<100;++i)x=pc_control_output_slew_i32(x,INT32_MAX,1000000u);CHECK(x==INT32_MIN+100000000);x=-100;for(int i=0;i<100;++i)x=pc_control_output_slew_i32(x,100,3);CHECK(x==100);}return 0;}

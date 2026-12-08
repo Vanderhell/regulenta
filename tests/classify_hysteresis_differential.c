@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "regulenta/classify_hysteresis_u32.h"
+#include <regulenta/classify_hysteresis_u32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 
