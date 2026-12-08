@@ -6,3 +6,4 @@
 *.o
 *.exe
 CMakeUserPresets.json
+tests/hardware_esp32s3/sdkconfig
