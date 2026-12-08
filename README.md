@@ -49,18 +49,7 @@ For source-tree integration, use `add_subdirectory(path/to/regulenta)` and link 
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/regulenta/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
 
 ## License
 
